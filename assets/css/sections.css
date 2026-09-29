@@ -1,0 +1,389 @@
+/* ============================================
+   NOVIRA — SECTIONS (Holographic)
+   ============================================ */
+
+/* ---------- HERO ---------- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 100px;
+  padding-bottom: var(--space-xl);
+  position: relative;
+  overflow: hidden;
+  background: var(--gradient-hero);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: radial-gradient(ellipse at 80% 80%, rgba(29, 2, 133, 0.15), transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero__canvas {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.9;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.hero__eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: var(--fw-medium);
+  color: var(--color-accent);
+  margin-bottom: 0;
+}
+
+.hero__title {
+  font-size: var(--fs-h1);
+  line-height: 1.05;
+  color: var(--color-text-hi);
+}
+
+/* Holographic text */
+.hero__title--accent {
+  background: var(--gradient-holo);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: holographicShift 6s ease infinite;
+  display: inline-block;
+  position: relative;
+}
+
+.hero__desc {
+  font-size: 1.05rem;
+  color: var(--color-text);
+  max-width: 480px;
+  line-height: 1.8;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+/* ---------- HERO PORTRAIT ---------- */
+.hero__visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero__portrait {
+  position: relative;
+  width: clamp(240px, 30vw, 400px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__portrait::before {
+  content: "";
+  position: absolute;
+  top: -20px; right: -20px; bottom: -20px; left: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(231, 54, 255, 0.5), rgba(29, 2, 133, 0.3) 50%, transparent 70%);
+  filter: blur(30px);
+  z-index: 0;
+  pointer-events: none;
+  animation: pulseGlow 6s ease-in-out infinite;
+}
+
+.hero__portrait-ring {
+  position: absolute;
+  top: -8px; right: -8px; bottom: -8px; left: -8px;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  animation: rotateRing 20s linear infinite;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow: 0 0 25px rgba(231, 54, 255, 0.5);
+}
+
+.hero__portrait-ring::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--color-accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 25px var(--color-accent), 0 0 50px var(--color-accent);
+}
+
+.hero__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- INTRO ---------- */
+.intro {
+  padding-block: var(--space-2xl);
+  text-align: center;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.intro__title {
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  max-width: 900px;
+  margin-inline: auto;
+  margin-bottom: var(--space-md);
+  line-height: 1.3;
+  color: var(--color-text-hi);
+}
+
+.intro__text {
+  max-width: 720px;
+  margin-inline: auto;
+  font-size: 1.05rem;
+}
+
+/* ---------- SERVICES ---------- */
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+/* ---------- ABOUT ---------- */
+.about__inner {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.about__visual {
+  display: flex;
+  justify-content: center;
+}
+
+.about__portrait {
+  width: clamp(240px, 28vw, 380px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--color-border);
+  position: relative;
+  box-shadow: 0 0 60px rgba(231, 54, 255, 0.2);
+}
+
+.about__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.about__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.about__title {
+  font-size: var(--fs-h2);
+  color: var(--color-text-hi);
+}
+
+.about__role {
+  font-family: var(--font-display);
+  color: var(--color-accent);
+  font-weight: var(--fw-medium);
+  font-size: 0.95rem;
+  margin-bottom: var(--space-sm);
+}
+
+.about__text {
+  font-size: 1rem;
+  color: var(--color-text);
+  line-height: 1.85;
+}
+
+/* ---------- SKILLS ---------- */
+.skills__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+/* ---------- ACADEMY ---------- */
+.academy {
+  background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-2) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.academy::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-academy);
+  pointer-events: none;
+}
+
+.academy > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* بج Holographic برای Academy */
+.academy .section-header__eyebrow {
+  background: var(--gradient-holo);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-weight: 700;
+  animation: holographicShift 5s ease infinite;
+  letter-spacing: 0.2em;
+}
+
+.academy__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+}
+
+/* ---------- CONTACT ---------- */
+.contact__inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  padding-block: var(--space-xl);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-2);
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  align-items: center;
+  text-align: center;
+}
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.footer__logo-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.footer__logo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.footer__brand p {
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.footer__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  justify-content: center;
+}
+
+.footer__nav a {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  transition: color var(--transition);
+}
+.footer__nav a:hover {
+  color: var(--color-accent);
+}
+
+.footer__social {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.footer__social a {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  transition: color var(--transition);
+}
+.footer__social a:hover {
+  color: var(--color-accent);
+}
+
+.footer__lang {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+}
+
+.footer__copy {
+  font-size: 0.8rem;
+  color: var(--color-text);
+  opacity: 0.6;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+  width: 100%;
+  text-align: center;
+}

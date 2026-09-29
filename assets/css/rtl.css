@@ -1,0 +1,81 @@
+/* ============================================
+   NOVIRA — RTL (Persian Layout)
+   ============================================ */
+
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+}
+
+/* آینه کردن فلش‌ها */
+html[dir="rtl"] .service-card__cta {
+  direction: rtl;
+}
+
+/* فرم: ایمیل و شماره تلفن چپ‌چین بمونن */
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] [dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+}
+
+/* منوی موبایل */
+html[dir="rtl"] .mobile-menu__list {
+  direction: rtl;
+}
+
+/* لیست‌های داخل مودال */
+html[dir="rtl"] .modal__content ul {
+  padding-inline-start: 1.5rem;
+}
+
+/* توضیحات سکشن */
+html[dir="rtl"] .section-header,
+html[dir="rtl"] .intro {
+  text-align: center;
+}
+
+/* About و Contact — هم‌راستا با RTL */
+html[dir="rtl"] .about__content {
+  text-align: right;
+}
+/* ============================================
+   اصلاح تایپوگرافی فارسی
+   ============================================ */
+
+html[lang="fa"] h1,
+html[lang="fa"] h2,
+html[lang="fa"] h3,
+html[lang="fa"] h4 {
+  letter-spacing: 0 !important;
+  line-height: 1.4;
+}
+
+html[lang="fa"] .hero__title {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+html[lang="fa"] .hero__title--accent {
+  line-height: 1.35;
+}
+
+html[lang="fa"] .section-header__title {
+  line-height: 1.4;
+}
+
+html[lang="fa"] .intro__title {
+  line-height: 1.5;
+}
+
+html[lang="fa"] .project-card__title,
+html[lang="fa"] .about__title,
+html[lang="fa"] .modal__title {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+html[lang="fa"] p {
+  line-height: 1.9;
+}

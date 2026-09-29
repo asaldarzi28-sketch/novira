@@ -1,0 +1,108 @@
+/* ============================================
+   NOVIRA — VARIABLES (Holographic Palette)
+   ============================================ */
+
+:root {
+
+  /* ---------- BACKGROUNDS ---------- */
+  --color-bg:          #07001A;
+  --color-bg-2:        #14032B;
+  --color-bg-3:        #2E0545;
+
+  /* ---------- ACCENT 1: NEON PURPLE (Holographic) ---------- */
+  --color-accent:      #E736FF;
+  --color-accent-2:    #F06BFF;
+  --color-accent-3:    #C41FD9;
+  --color-accent-soft: rgba(231, 54, 255, 0.12);
+
+  /* ---------- ACCENT 2: DEEP PURPLE ---------- */
+  --color-deep:        #1D0285;
+  --color-deep-2:      #2A05A8;
+  --color-deep-soft:   rgba(29, 2, 133, 0.15);
+
+  /* ---------- TEXT ---------- */
+  --color-text:        #B6CCF3;
+  --color-text-2:      #8899CC;
+  --color-text-hi:     #FFFFFF;
+
+  /* ---------- SURFACES ---------- */
+  --color-border:      rgba(182, 204, 243, 0.12);
+  --color-glass:       rgba(20, 3, 43, 0.6);
+
+  /* ---------- GRADIENTS ---------- */
+  --gradient-hero:     radial-gradient(ellipse at 20% 20%, rgba(231, 54, 255, 0.15), transparent 60%);
+  --gradient-academy:  radial-gradient(ellipse at 80% 50%, rgba(29, 2, 133, 0.25), transparent 60%);
+  --gradient-accent:   linear-gradient(135deg, #E736FF 0%, #C41FD9 100%);
+  --gradient-holo:     linear-gradient(135deg, #E736FF 0%, #B6CCF3 25%, #E736FF 50%, #1D0285 75%, #E736FF 100%);
+  --gradient-holo-btn: linear-gradient(120deg, #E736FF 0%, #1D0285 50%, #E736FF 100%);
+
+  /* ---------- TYPOGRAPHY ---------- */
+  --font-display:      'Space Grotesk', 'Estedad', system-ui, sans-serif;
+  --font-body-en:      'Inter', system-ui, sans-serif;
+  --font-body-fa:      'Estedad', system-ui, sans-serif;
+  --font-body:         var(--font-body-fa);
+
+  --fs-h1:   clamp(2.5rem, 6vw, 5rem);
+  --fs-h2:   clamp(2rem, 4vw, 3.25rem);
+  --fs-h3:   clamp(1.25rem, 2vw, 1.6rem);
+  --fs-body: clamp(0.95rem, 1.1vw, 1.05rem);
+  --fs-small: 0.875rem;
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-bold:    700;
+
+  /* ---------- SPACING ---------- */
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  1.5rem;
+  --space-lg:  2.5rem;
+  --space-xl:  4rem;
+  --space-2xl: 6rem;
+  --space-3xl: 8rem;
+
+  /* ---------- LAYOUT ---------- */
+  --container-max: 1280px;
+  --container-pad: clamp(1.25rem, 4vw, 2.5rem);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-full: 9999px;
+
+  /* ---------- EFFECTS ---------- */
+  --shadow-sm:  0 4px 16px rgba(0,0,0,0.25);
+  --shadow-md:  0 12px 40px rgba(0,0,0,0.5);
+  --glow-accent: 0 0 40px rgba(231, 54, 255, 0.4);
+  --glow-deep:   0 0 40px rgba(29, 2, 133, 0.4);
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---------- Z-INDEX ---------- */
+  --z-cursor:   9999;
+  --z-modal:    1000;
+  --z-menu:     950;
+  --z-header:   900;
+  --z-content:  1;
+
+  /* ---------- LEGACY ALIASES ---------- */
+  --color-navy:        var(--color-bg);
+  --color-navy-2:      var(--color-bg-2);
+  --color-navy-3:      var(--color-bg-3);
+  --color-pearl:       var(--color-text-hi);
+  --color-silver:      var(--color-text);
+  --color-copper:      var(--color-accent);
+  --color-copper-2:    var(--color-accent-2);
+  --color-copper-dark: var(--color-accent-3);
+  --color-cyber:       var(--color-deep-2);
+  --color-cyber-soft:  var(--color-deep-soft);
+  --glow-copper:       var(--glow-accent);
+  --glow-cyber:        var(--glow-deep);
+  --gradient-copper:   var(--gradient-accent);
+}
+
+html[lang="fa"] body {
+  --font-body: var(--font-body-fa);
+}
+
+html[lang="en"] body {
+  --font-body: var(--font-body-en);
+}
