@@ -1,597 +1,400 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>NOVIRA | طراحی و توسعه وب‌سایت مدرن — Asal Darzi</title>
-
-  <meta name="description" content="NOVIRA استودیو طراحی وب به مدیریت عسل درزی. طراحی و توسعه وب‌سایت‌های مدرن، فروشگاهی، شرکتی و شخصی.">
-  <meta name="keywords" content="طراحی سایت, طراحی وب, NOVIRA, عسل درزی, فروشگاه آنلاین, سایت شرکتی">
-  <meta name="author" content="Asal Darzi">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#02032D">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="NOVIRA">
-  <meta property="og:title" content="NOVIRA | طراحی و توسعه وب‌سایت مدرن">
-  <meta property="og:description" content="استودیو طراحی وب به مدیریت عسل درزی.">
-  <meta property="og:image" content="assets/images/og-image.jpg">
-
-  <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="icon" type="image/png" href="assets/images/novira-logo-mark.png">
-
-  <link rel="preload" href="assets/fonts/Estedad/Estedad-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/fonts/Estedad/Estedad-Bold.ttf" as="font" type="font/ttf" crossorigin>
-
-  <link rel="stylesheet" href="assets/css/reset.css">
-  <link rel="stylesheet" href="assets/css/variables.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/sections.css">
-  <link rel="stylesheet" href="assets/css/animations.css">
-  <link rel="stylesheet" href="assets/css/rtl.css">
-  <link rel="stylesheet" href="assets/css/responsive.css">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Asal Darzi",
-    "jobTitle": "Web Designer & Founder of NOVIRA",
-    "url": "https://YOUR-DOMAIN.com/"
-  }
-  </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVIRA Planner - Premium Free Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.fontcdn.ir/Font/Persian/Vazir/Vazir.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/twemoji.min.css">
 </head>
-
 <body>
+    <div class="app-container">
+        
+        <!-- منوی کناری -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h1>NOVIRA</h1>
+                <span>Plan Your Life.</span>
+            </div>
+            
+            <button id="new-week-btn" class="new-week-btn">✨ استارت هفته جدید</button>
 
-  <a href="#main" class="skip-link">رفتن به محتوای اصلی</a>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-target="dashboard">📊 داشبورد</button>
+                <button class="nav-btn" data-target="daily">📅 برنامه هفتگی</button>
+                <button class="nav-btn" data-target="goals">🎯 اهداف</button>
+                <button class="nav-btn" data-target="habits">🔥 عادت‌ها</button>
+                <button class="nav-btn" data-target="finance">💰 مالی</button>
+                <button class="nav-btn" data-target="study">📚 مطالعه</button>
+                <button class="nav-btn" data-target="health">🏃 سلامتی</button>
+                <button class="nav-btn" data-target="notes">📝 یادداشت</button>
+                <button class="nav-btn" data-target="projects">💼 پروژه‌ها</button>
+                <button class="nav-btn" data-target="wishlist">🌟 آرزوها</button>
+                <button class="nav-btn" data-target="reports">📈 گزارش هفتگی</button>
+            </nav>
 
-  <div class="cursor" aria-hidden="true"></div>
-  <div class="cursor-follower" aria-hidden="true"></div>
+            <div class="sidebar-footer">
+                <p>Designed by Asal</p>
+                <p>نسخه رایگان ۱.۰</p>
+            </div>
+        </aside>
 
-  <!-- ============ HEADER ============ -->
-  <header class="header" id="header">
-    <nav class="nav container" aria-label="ناوبری اصلی">
+        <!-- محتوای اصلی -->
+        <main class="main-content">
+            
+            <!-- 1. داشبورد -->
+            <section id="dashboard" class="page active">
+                <header class="page-header">
+                    <h2>داشبورد</h2>
+                    <p id="live-date"></p>
+                </header>
+                
+                <div class="dashboard-grid">
+                    <div class="card widget-profile">
+                        <div class="profile-info">
+                            <div class="avatar">👤</div>
+                            <div>
+                                <h3>خوش آمدی عسل!</h3>
+                                <p>امروز یک روز عالی برای شروع است.</p>
+                            </div>
+                        </div>
+                        <div class="weather-info" style="margin-top:15px; font-size:0.9rem; color:var(--text-muted);">
+                            <span>☀️ ۲۴°C</span> | <span>تهران</span>
+                        </div>
+                    </div>
 
-      <a href="#hero" class="nav__logo" aria-label="NOVIRA - خانه">
-        <span class="nav__logo-circle">
-          <img src="assets/images/novira-logo.png" alt="NOVIRA" width="60" height="60">
-        </span>
-        <span class="nav__logo-text">NOVIRA</span>
-      </a>
+                    <div class="card widget-quote">
+                        <h3>✨ نقل قول روز</h3>
+                        <p class="quote">"آروم و پیوسته، بهتر از سریع و گسسته است."</p>
+                        <div class="quote-decoration">🌿</div>
+                    </div>
 
-      <ul class="nav__menu" id="navMenu">
-        <li><a href="#work" class="nav__link" data-i18n="nav.work">نمونه‌کارها</a></li>
-        <li><a href="#services" class="nav__link" data-i18n="nav.services">خدمات</a></li>
-        <li><a href="#about" class="nav__link" data-i18n="nav.about">درباره من</a></li>
-        <li><a href="#academy" class="nav__link" data-i18n="nav.academy">آکادمی</a></li>
-      </ul>
+                    <div class="card widget-goal">
+                        <h3>🎯 هدف اصلی هفته</h3>
+                        <input type="text" class="goal-input" placeholder="مهم‌ترین کار این هفته...">
+                        <div class="progress-container">
+                            <div class="progress-bar" id="dash-progress"></div>
+                        </div>
+                        <span class="progress-text" id="dash-progress-text">0% انجام شده</span>
+                    </div>
 
-      <div class="nav__actions">
-        <div class="lang-switch" role="group" aria-label="تغییر زبان">
-          <button class="lang-switch__btn is-active" data-lang="fa" aria-label="فارسی">FA</button>
-          <span class="lang-switch__sep" aria-hidden="true">/</span>
-          <button class="lang-switch__btn" data-lang="en" aria-label="English">EN</button>
+                    <div class="card widget-tasks">
+                        <h3>✅ تسک‌های هفته</h3>
+                        <div class="add-task">
+                            <input type="text" id="dash-task-input" placeholder="تسک جدید...">
+                            <button id="dash-add-task-btn" class="add-btn">+</button>
+                        </div>
+                        <ul id="dash-task-list"></ul>
+                    </div>
+
+                    <div class="card widget-water">
+                        <h3>💧 آب خوردن</h3>
+                        <p>تا الان <span id="water-count">0</span> لیوان خوردی!</p>
+                        <div class="water-cups" id="water-cups"></div>
+                    </div>
+
+                    <div class="card widget-sticker">
+                        <span class="sticker-emoji">🌱</span>
+                        <p>هر روز یه قدم کوچیک، یه تغییر بزرگه!</p>
+                    </div>
+                    
+                    <div class="card widget-pomodoro">
+                        <h3>⏱️ تایمر تمرکز</h3>
+                        <div class="pomodoro-display" id="pomodoro-time">25:00</div>
+                        <div class="pomodoro-controls">
+                            <button id="pomodoro-start" class="btn-small">شروع</button>
+                            <button id="pomodoro-reset" class="btn-small outline">ریست</button>
+                        </div>
+                    </div>
+
+                    <div class="card widget-morning">
+                        <h3>🌅 روتین صبحگاهی</h3>
+                        <ul class="routine-list">
+                            <li><input type="checkbox" class="routine-check" data-id="m1"> کشش و نرمش صبحگاهی</li>
+                            <li><input type="checkbox" class="routine-check" data-id="m2"> خوردن یک لیوان آب</li>
+                            <li><input type="checkbox" class="routine-check" data-id="m3"> ۱۰ دقیقه مدیتیشن</li>
+                        </ul>
+                    </div>
+
+                    <div class="card widget-evening">
+                        <h3>🌙 روتین شبانه</h3>
+                        <ul class="routine-list">
+                            <li><input type="checkbox" class="routine-check" data-id="e1"> مرور کارهای امروز</li>
+                            <li><input type="checkbox" class="routine-check" data-id="e2"> برنامه‌ریزی برای فردا</li>
+                            <li><input type="checkbox" class="routine-check" data-id="e3"> مطالعه قبل از خواب</li>
+                        </ul>
+                    </div>
+
+                    <!-- ویجت جدید: نکته سلامت -->
+                    <div class="card widget-health-tip" style="background: linear-gradient(135deg, #e0f2fe, #bae6fd);">
+                        <h3>🩺 نکته سلامتی</h3>
+                        <p>روزی ۸ لیوان آب بخور تا پوستت شاداب بمونه!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. برنامه هفتگی -->
+            <section id="daily" class="page">
+                <header class="page-header">
+                    <h2>برنامه هفتگی</h2>
+                </header>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>⭐ اولویت‌های هفته</h3>
+                        <input type="text" class="priority-input" placeholder="۱. ...">
+                        <input type="text" class="priority-input" placeholder="۲. ...">
+                        <input type="text" class="priority-input" placeholder="۳. ...">
+                        <div class="card-decoration">🌸</div>
+                    </div>
+                    <div class="card">
+                        <h3>⏰ تایم‌بلاکینگ (برنامه هفتگی)</h3>
+                        <div id="timeline"></div>
+                    </div>
+                </div>
+                <!-- جدول هفتگی -->
+                <div class="card" style="margin-top: 20px;">
+                    <h3>🗓️ برنامه‌ریزی روزهای هفته</h3>
+                    <div class="weekly-grid">
+                        <div class="day-col"><h4>شنبه</h4><input type="text" placeholder="..."><input type="text" placeholder="..."></div>
+                        <div class="day-col"><h4>یکشنبه</h4><input type="text" placeholder="..."><input type="text" placeholder="..."></div>
+                        <div class="day-col"><h4>دوشنبه</h4><input type="text" placeholder="..."><input type="text" placeholder="..."></div>
+                        <div class="day-col"><h4>سه‌شنبه</h4><input type="text" placeholder="..."><input type="text" placeholder="..."></div>
+                        <div class="day-col"><h4>چهارشنبه</h4><input type="text" placeholder="..."><input type="text" placeholder="..."></div>
+                        <div class="day-col"><h4>پنجشنبه</h4><input type="text" placeholder="..."><input type="text" placeholder="..."></div>
+                        <div class="day-col"><h4>جمعه</h4><input type="text" placeholder="..."><input type="text" placeholder="..."></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. اهداف -->
+            <section id="goals" class="page">
+                <header class="page-header">
+                    <h2>اهداف من</h2>
+                </header>
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>اهداف کوتاه‌مدت</h3>
+                        <div class="add-task">
+                            <input type="text" id="short-goal-input" placeholder="هدف جدید...">
+                            <button id="add-short-goal-btn" class="add-btn">+</button>
+                        </div>
+                        <ul id="short-goal-list"></ul>
+                    </div>
+                    <div class="card">
+                        <h3>اهداف بلندمدت</h3>
+                        <div class="add-task">
+                            <input type="text" id="long-goal-input" placeholder="هدف جدید...">
+                            <button id="add-long-goal-btn" class="add-btn">+</button>
+                        </div>
+                        <ul id="long-goal-list"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. عادت‌ها -->
+            <section id="habits" class="page">
+                <header class="page-header">
+                    <h2>ردیاب عادت</h2>
+                    <p>پیشرفت هفتگی خودت رو ببین</p>
+                </header>
+                <div class="card">
+                    <div class="add-task">
+                        <input type="text" id="habit-input" placeholder="عادت جدید...">
+                        <button id="add-habit-btn" class="add-btn">+</button>
+                    </div>
+                    <div class="habit-table-container">
+                        <table class="habit-table">
+                            <thead>
+                                <tr>
+                                    <th>عادت</th>
+                                    <th>شنبه</th>
+                                    <th>یکشنبه</th>
+                                    <th>دوشنبه</th>
+                                    <th>سه‌شنبه</th>
+                                    <th>چهارشنبه</th>
+                                    <th>پنجشنبه</th>
+                                    <th>جمعه</th>
+                                    <th>حذف</th>
+                                </tr>
+                            </thead>
+                            <tbody id="habit-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. مالی -->
+            <section id="finance" class="page">
+                <header class="page-header">
+                    <h2>💰 مدیریت مالی</h2>
+                </header>
+                <div class="dashboard-grid">
+                    <div class="card" style="grid-column: span 2;">
+                        <h3>بودجه هفتگی</h3>
+                        <div class="add-task">
+                            <input type="number" id="budget-input" placeholder="بودجه هفتگی (تومان)...">
+                            <button id="set-budget-btn" class="add-btn">ثبت</button>
+                        </div>
+                        <div class="progress-container" style="margin-top: 15px;">
+                            <div class="progress-bar" id="budget-progress"></div>
+                        </div>
+                        <span id="budget-text" class="progress-text">0% از بودجه مصرف شده</span>
+                    </div>
+                    <div class="card" style="grid-column: span 2;">
+                        <h3>ثبت تراکنش</h3>
+                        <div class="finance-summary">
+                            <div class="summary-item income">درآمد: <span id="total-income">0</span></div>
+                            <div class="summary-item expense">هزینه: <span id="total-expense">0</span></div>
+                        </div>
+                        <div class="add-task">
+                            <input type="text" id="finance-desc" placeholder="توضیحات...">
+                            <input type="number" id="finance-amount" placeholder="مبلغ...">
+                            <select id="finance-type">
+                                <option value="income">درآمد</option>
+                                <option value="expense">هزینه</option>
+                            </select>
+                            <button id="add-finance-btn" class="add-btn">+</button>
+                        </div>
+                        <ul id="finance-list"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. مطالعه -->
+            <section id="study" class="page">
+                <header class="page-header">
+                    <h2>📚 مرکز مطالعه</h2>
+                </header>
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>⏱️ تایمر مطالعه</h3>
+                        <div class="pomodoro-display" id="study-timer-display">00:00</div>
+                        <div class="pomodoro-controls">
+                            <button id="study-timer-start" class="btn-small">شروع</button>
+                            <button id="study-timer-reset" class="btn-small outline">ریست</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>📖 کتاب‌های در حال خواندن</h3>
+                        <div class="add-task">
+                            <input type="text" id="book-input" placeholder="نام کتاب...">
+                            <button id="add-book-btn" class="add-btn">+</button>
+                        </div>
+                        <ul id="book-list"></ul>
+                    </div>
+                    <div class="card" style="grid-column: span 2;">
+                        <h3>📝 یادداشت‌های درسی</h3>
+                        <textarea class="notes-area" placeholder="نکات مهم درسی..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. سلامتی -->
+            <section id="health" class="page">
+                <header class="page-header">
+                    <h2>🏃 سلامتی و تناسب اندام</h2>
+                </header>
+                <div class="dashboard-grid">
+                    <div class="card" style="background: linear-gradient(135deg, #e0f2fe, #bae6fd);">
+                        <h3>💧 آب مصرفی</h3>
+                        <p>تا الان <span id="health-water-count">0</span> لیوان خوردی!</p>
+                        <div class="water-cups" id="health-water-cups"></div>
+                    </div>
+                    <div class="card" style="background: linear-gradient(135deg, #fdf4ff, #fae8ff);">
+                        <h3>😴 خواب دیشب</h3>
+                        <input type="time" class="mini-input" style="font-size:1.5rem; width:100%; text-align:center; margin-top:10px;">
+                    </div>
+                    <div class="card" style="background: linear-gradient(135deg, #fff7ed, #ffedd5);">
+                        <h3>🏋️ ثبت تمرین</h3>
+                        <input type="text" placeholder="نوع تمرین...">
+                        <div class="add-task">
+                            <input type="number" placeholder="مدت (دقیقه)">
+                            <button class="add-btn" id="add-workout-btn">+</button>
+                        </div>
+                        <ul id="workout-list"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. یادداشت‌ها -->
+            <section id="notes" class="page">
+                <header class="page-header">
+                    <h2>📝 یادداشت‌ها</h2>
+                </header>
+                <div class="grid-2">
+                    <div class="card" style="background: linear-gradient(135deg, #fff1f2, #ffe4e6);">
+                        <h3>📌 یادداشت سریع</h3>
+                        <textarea class="notes-area" placeholder="اینجا بنویس..." style="min-height: 200px; background: transparent; border: 1px dashed #fecdd3;"></textarea>
+                    </div>
+                    <div class="card" style="background: linear-gradient(135deg, #f0fdf4, #dcfce7);">
+                        <h3>💡 ایده‌های ناب</h3>
+                        <div class="add-task">
+                            <input type="text" id="idea-input" placeholder="یه ایده جدید...">
+                            <button id="add-idea-btn" class="add-btn">+</button>
+                        </div>
+                        <ul id="idea-list"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. پروژه‌ها (جدید) -->
+            <section id="projects" class="page">
+                <header class="page-header">
+                    <h2>💼 مرکز پروژه‌ها</h2>
+                </header>
+                <div class="card">
+                    <h3>پروژه‌های در جریان</h3>
+                    <div class="add-task">
+                        <input type="text" id="project-input" placeholder="نام پروژه...">
+                        <button id="add-project-btn" class="add-btn">+</button>
+                    </div>
+                    <div class="projects-grid" id="project-list"></div>
+                </div>
+            </section>
+
+            <!-- 10. آرزوها (جدید) -->
+            <section id="wishlist" class="page">
+                <header class="page-header">
+                    <h2>🌟 لیست آرزوها</h2>
+                </header>
+                <div class="card">
+                    <h3>چیزهایی که می‌خوای بهشون برسی</h3>
+                    <div class="add-task">
+                        <input type="text" id="wish-input" placeholder="آرزوی جدید...">
+                        <button id="add-wish-btn" class="add-btn">+</button>
+                    </div>
+                    <ul id="wish-list"></ul>
+                </div>
+            </section>
+
+            <!-- 11. گزارش هفتگی (جدید) -->
+            <section id="reports" class="page">
+    <header class="page-header">
+        <h2>📈 گزارش هفتگی (آمار واقعی)</h2>
+        <p>این آمار از روی فعالیت‌های خودت توی این هفته محاسبه شده</p>
+    </header>
+    <div class="dashboard-grid">
+        <div class="card">
+            <h3>📊 پیشرفت تسک‌های هفته</h3>
+            <div class="chart-container" style="height: 100px;">
+                <div class="chart-bar" id="report-task-bar" style="height: 0%; width: 100%;"><span id="report-task-text">0%</span></div>
+            </div>
         </div>
-
-        <a href="#contact" class="btn btn--primary nav__cta" data-i18n="nav.cta">شروع پروژه</a>
-
-        <button class="nav__toggle" id="navToggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-
-    </nav>
-  </header>
-
-  <!-- ============ MOBILE MENU ============ -->
-  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-    <ul class="mobile-menu__list">
-      <li><a href="#work" class="mobile-menu__link" data-i18n="nav.work">نمونه‌کارها</a></li>
-      <li><a href="#services" class="mobile-menu__link" data-i18n="nav.services">خدمات</a></li>
-      <li><a href="#about" class="mobile-menu__link" data-i18n="nav.about">درباره من</a></li>
-      <li><a href="#academy" class="mobile-menu__link" data-i18n="nav.academy">آکادمی</a></li>
-      <li><a href="#contact" class="mobile-menu__link" data-i18n="nav.cta">شروع پروژه</a></li>
-    </ul>
-  </div>
-
-  <main id="main">
-
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="hero">
-      <canvas id="hero-canvas" class="hero__canvas" aria-hidden="true"></canvas>
-
-      <div class="hero__inner container">
-        <div class="hero__content">
-          <p class="hero__eyebrow" data-i18n="hero.eyebrow">سلام، من عسل هستم.</p>
-
-          <h1 class="hero__title">
-            <span data-i18n="hero.title.line1">طراح وب</span><br>
-            <span class="hero__title--accent" data-i18n="hero.title.line2">&amp; بنیان‌گذار NOVIRA</span>
-          </h1>
-
-          <p class="hero__desc" data-i18n="hero.desc">
-            تجربه‌های دیجیتال مدرن می‌سازم که به برندها کمک می‌کنه آنلاین رشد کنن.
-          </p>
-
-          <div class="hero__cta">
-            <a href="#contact" class="btn btn--primary" data-i18n="hero.cta.primary">شروع پروژه</a>
-            <a href="#work" class="btn btn--ghost" data-i18n="hero.cta.secondary">دیدن نمونه‌کارها</a>
-          </div>
+        <div class="card">
+            <h3>🔥 درصد پایبندی به عادت‌ها</h3>
+            <p style="font-size: 2rem; font-weight: bold; color: var(--primary-dark);" id="report-habit-text">0%</p>
         </div>
-
-        <div class="hero__visual">
-          <div class="hero__portrait">
-            <div class="hero__portrait-ring"></div>
-            <img
-              src="assets/images/asal-profile.jpg"
-              alt="عسل درزی"
-              width="480" height="480"
-              loading="eager">
-          </div>
+        <div class="card">
+            <h3>💰 وضعیت مالی</h3>
+            <p>درآمد: <strong id="report-income">0</strong></p>
+            <p>هزینه: <strong id="report-expense">0</strong></p>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ INTRO ============ -->
-    <section class="intro" id="intro">
-      <div class="container">
-        <h2 class="intro__title" data-i18n="intro.title">
-          تجربه‌های دیجیتال برای برندهای جاه‌طلب.
-        </h2>
-        <p class="intro__text" data-i18n="intro.text">
-          NOVIRA وب‌سایت‌های مدرن برای کسب‌وکارها، فروشگاه‌ها، برندهای شخصی، شرکت‌ها و استارتاپ‌ها طراحی و توسعه می‌ده.
-        </p>
-      </div>
-    </section>
-
-    <!-- ============ PORTFOLIO ============ -->
-    <section class="portfolio" id="work">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-header__eyebrow" data-i18n="portfolio.eyebrow">نمونه‌کارها</p>
-          <h2 class="section-header__title" data-i18n="portfolio.title">پروژه‌های اخیر</h2>
-        </header>
-
-        <article class="project-card">
-          <div class="project-card__media">
-            <img
-              src="assets/images/taj-cover.jpg"
-              alt="پروژه تاج"
-              width="1600" height="900"
-              loading="lazy">
-          </div>
-          <div class="project-card__info">
-            <p class="project-card__category" data-i18n="portfolio.taj.category">املاک / شرکتی</p>
-            <h3 class="project-card__title">TAJ</h3>
-            <p class="project-card__desc" data-i18n="portfolio.taj.desc">
-              طراحی رابط کاربری، توسعه فرانت‌اند و پیاده‌سازی کامل ریسپانسیو.
-            </p>
-            <button class="btn btn--ghost project-card__btn" data-open-project="taj" data-i18n="portfolio.viewCase">
-              مشاهده پروژه
-            </button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ SERVICES ============ -->
-    <section class="services" id="services">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-header__eyebrow" data-i18n="services.eyebrow">خدمات</p>
-          <h2 class="section-header__title" data-i18n="services.title">آنچه انجام می‌دهم</h2>
-        </header>
-
-        <ul class="services__grid">
-
-          <li class="service-card">
-            <div class="service-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="8" y="8" width="32" height="24" rx="2"/>
-                <path d="M8 32h32M16 40h16"/>
-              </svg>
-            </div>
-            <h3 class="service-card__title" data-i18n="services.design.title">طراحی و توسعه وب‌سایت</h3>
-            <p class="service-card__desc" data-i18n="services.design.desc">
-              سایت‌های شرکتی، فروشگاهی، شخصی و Landing Page — طراحی اختصاصی مطابق نیاز شما.
-            </p>
-            <a href="#contact" class="service-card__cta" data-i18n="services.cta">شروع پروژه ←</a>
-          </li>
-
-          <li class="service-card">
-            <div class="service-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="6" y="10" width="24" height="20" rx="2"/>
-                <rect x="22" y="22" width="20" height="16" rx="2"/>
-              </svg>
-            </div>
-            <h3 class="service-card__title" data-i18n="services.responsive.title">ریسپانسیو کامل</h3>
-            <p class="service-card__desc" data-i18n="services.responsive.desc">
-              وب‌سایتی که روی موبایل، تبلت و دسکتاپ بی‌نقص کار می‌کنه.
-            </p>
-            <a href="#contact" class="service-card__cta" data-i18n="services.cta">شروع پروژه ←</a>
-          </li>
-
-          <li class="service-card">
-            <div class="service-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="24" cy="24" r="16"/>
-                <path d="M24 8v8M24 32v8M8 24h8M32 24h8"/>
-              </svg>
-            </div>
-            <h3 class="service-card__title" data-i18n="services.redesign.title">بازطراحی وب‌سایت</h3>
-            <p class="service-card__desc" data-i18n="services.redesign.desc">
-              وب‌سایت قدیمی خودتون رو به یک تجربه مدرن و کاربرپسند تبدیل کنید.
-            </p>
-            <a href="#contact" class="service-card__cta" data-i18n="services.cta">شروع پروژه ←</a>
-          </li>
-
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ ABOUT ============ -->
-    <section class="about" id="about">
-      <div class="container about__inner">
-
-        <div class="about__visual">
-          <div class="about__portrait">
-            <img
-              src="assets/images/asal-profile.jpg"
-              alt="عسل درزی"
-              width="400" height="400"
-              loading="lazy">
-          </div>
-        </div>
-
-        <div class="about__content">
-          <p class="section-header__eyebrow" data-i18n="about.eyebrow">درباره من</p>
-          <h2 class="about__title" data-i18n="about.title">عسل درزی</h2>
-
-          <p class="about__role" data-i18n="about.role">طراح وب و بنیان‌گذار NOVIRA</p>
-
-          <p class="about__text" data-i18n="about.text1">
-            دانشجوی مهندسی کامپیوتر هستم و از روی علاقه واقعی وارد دنیای طراحی وب شدم.
-          </p>
-
-          <p class="about__text" data-i18n="about.text2">
-            با ابزارهای مدرن و توسعه به‌کمک هوش مصنوعی کار می‌کنم.
-          </p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ============ SKILLS ============ -->
-    <section class="skills" id="skills">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-header__eyebrow" data-i18n="skills.eyebrow">مهارت‌ها</p>
-          <h2 class="section-header__title" data-i18n="skills.title">ابزارها و توانایی‌ها</h2>
-        </header>
-
-        <ul class="skills__grid">
-          <li class="skill-card">HTML</li>
-          <li class="skill-card">CSS</li>
-          <li class="skill-card">JavaScript</li>
-          <li class="skill-card">WordPress</li>
-          <li class="skill-card" data-i18n="skills.responsive">طراحی ریسپانسیو</li>
-          <li class="skill-card" data-i18n="skills.ai">توسعه به‌کمک AI</li>
-          <li class="skill-card">Excel</li>
-          <li class="skill-card">ICDL</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ ACADEMY ============ -->
-    <section class="academy" id="academy">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-header__eyebrow" data-i18n="academy.eyebrow">NOVIRA Academy</p>
-          <h2 class="section-header__title" data-i18n="academy.title">دوره‌های آموزشی</h2>
-          <p class="section-header__desc" data-i18n="academy.desc">
-            یادگیری پروژه‌محور با پشتیبانی واقعی.
-          </p>
-        </header>
-
-        <ul class="academy__grid">
-
-          <li class="course-card">
-            <div class="course-card__media">
-              <img src="assets/images/course-html-css.jpg" alt="دوره HTML و CSS" width="800" height="450" loading="lazy">
-            </div>
-            <div class="course-card__body">
-              <h3 class="course-card__title" data-i18n="academy.htmlcss.title">HTML + CSS صفر تا صد</h3>
-              <p class="course-card__desc" data-i18n="academy.htmlcss.desc">ساخت وب‌سایت واقعی از پایه.</p>
-              <div class="course-card__price">
-                <span class="course-card__price-old" data-i18n="academy.price.old4">۴,۰۰۰,۰۰۰ تومان</span>
-                <span class="course-card__price-new" data-i18n="academy.htmlcss.price">۲,۰۰۰,۰۰۰ تومان</span>
-              </div>
-              <button class="btn btn--primary course-card__btn" data-open-course="html-css" data-i18n="academy.enroll">
-                ثبت‌نام دوره
-              </button>
-            </div>
-          </li>
-
-          <li class="course-card">
-            <div class="course-card__media">
-              <img src="assets/images/course-wordpress.jpg" alt="دوره وردپرس" width="800" height="450" loading="lazy">
-            </div>
-            <div class="course-card__body">
-              <h3 class="course-card__title" data-i18n="academy.wp.title">وردپرس صفر تا صد</h3>
-              <p class="course-card__desc" data-i18n="academy.wp.desc">طراحی سایت حرفه‌ای بدون کدنویسی.</p>
-              <div class="course-card__price">
-                <span class="course-card__price-old" data-i18n="academy.price.old18">۱۸,۰۰۰,۰۰۰ تومان</span>
-                <span class="course-card__price-new" data-i18n="academy.wp.price">۵,۰۰۰,۰۰۰ تومان</span>
-              </div>
-              <button class="btn btn--primary course-card__btn" data-open-course="wordpress" data-i18n="academy.enroll">
-                ثبت‌نام دوره
-              </button>
-            </div>
-          </li>
-
-          <li class="course-card">
-            <div class="course-card__media">
-              <img src="assets/images/course-icdl.jpg" alt="دوره ICDL" width="800" height="450" loading="lazy">
-            </div>
-            <div class="course-card__body">
-              <h3 class="course-card__title" data-i18n="academy.icdl.title">ICDL</h3>
-              <p class="course-card__desc" data-i18n="academy.icdl.desc">مهارت‌های هفت‌گانه کامپیوتر.</p>
-              <div class="course-card__price">
-                <span class="course-card__price-old" data-i18n="academy.price.old14">۱۴,۰۰۰,۰۰۰ تومان</span>
-                <span class="course-card__price-new" data-i18n="academy.icdl.price">۸,۵۰۰,۰۰۰ تومان</span>
-              </div>
-              <button class="btn btn--primary course-card__btn" data-open-course="icdl" data-i18n="academy.enroll">
-                ثبت‌نام دوره
-              </button>
-            </div>
-          </li>
-
-          <li class="course-card">
-            <div class="course-card__media">
-              <img src="assets/images/course-ai-tools.jpg" alt="دوره ابزارهای هوش مصنوعی" width="800" height="450" loading="lazy">
-            </div>
-            <div class="course-card__body">
-              <h3 class="course-card__title" data-i18n="academy.ai.title">ابزارهای هوش مصنوعی</h3>
-              <p class="course-card__desc" data-i18n="academy.ai.desc">استفاده حرفه‌ای از AI در کار.</p>
-              <div class="course-card__price">
-                <span class="course-card__price-new" data-i18n="academy.ai.soon">به‌زودی</span>
-              </div>
-              <button class="btn btn--ghost course-card__btn" disabled data-i18n="academy.ai.coming">
-                به‌زودی
-              </button>
-            </div>
-          </li>
-
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section class="contact" id="contact">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-header__eyebrow" data-i18n="contact.eyebrow">شروع پروژه</p>
-          <h2 class="section-header__title" data-i18n="contact.title">بیایید چیز بزرگی بسازیم.</h2>
-          <p class="section-header__desc" data-i18n="contact.desc">
-            فرم زیر رو پر کنید یا از راه‌های ارتباطی مستقیم با من در تماس باشید.
-          </p>
-        </header>
-
-        <div class="contact__inner">
-
-          <form class="contact-form" id="contactForm" novalidate>
-            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY_HERE">
-            <input type="hidden" name="subject" value="New Project Request — NOVIRA">
-            <input type="checkbox" name="botcheck" style="display:none">
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name" data-i18n="form.name">نام و نام خانوادگی *</label>
-                <input type="text" id="name" name="name" required autocomplete="name">
-                <span class="form-error" data-error-for="name"></span>
-              </div>
-
-              <div class="form-group">
-                <label for="email" data-i18n="form.email">ایمیل *</label>
-                <input type="email" id="email" name="email" required autocomplete="email" dir="ltr">
-                <span class="form-error" data-error-for="email"></span>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="brand" data-i18n="form.brand">نام کسب‌وکار / برند</label>
-                <input type="text" id="brand" name="brand">
-              </div>
-
-              <div class="form-group">
-                <label for="projectType" data-i18n="form.projectType">نوع پروژه *</label>
-                <select id="projectType" name="projectType" required>
-                  <option value="" data-i18n="form.select">انتخاب کنید...</option>
-                  <option value="corporate" data-i18n="form.type.corporate">وب‌سایت شرکتی</option>
-                  <option value="personal" data-i18n="form.type.personal">وب‌سایت شخصی</option>
-                  <option value="ecommerce" data-i18n="form.type.ecommerce">فروشگاه اینترنتی</option>
-                  <option value="landing" data-i18n="form.type.landing">لندینگ پیج</option>
-                  <option value="redesign" data-i18n="form.type.redesign">بازطراحی سایت</option>
-                  <option value="other" data-i18n="form.type.other">سایر</option>
-                </select>
-                <span class="form-error" data-error-for="projectType"></span>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="budget" data-i18n="form.budget">بازه بودجه</label>
-              <select id="budget" name="budget">
-                <option value="" data-i18n="form.select">انتخاب کنید...</option>
-                <option value="under-10" data-i18n="form.budget.1">زیر ۱۰ میلیون تومان</option>
-                <option value="10-30" data-i18n="form.budget.2">۱۰ تا ۳۰ میلیون تومان</option>
-                <option value="30-60" data-i18n="form.budget.3">۳۰ تا ۶۰ میلیون تومان</option>
-                <option value="above-60" data-i18n="form.budget.4">بالای ۶۰ میلیون تومان</option>
-                <option value="discuss" data-i18n="form.budget.5">نیاز به مشاوره</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="details" data-i18n="form.details">توضیحات پروژه *</label>
-              <textarea id="details" name="details" rows="5" required></textarea>
-              <span class="form-error" data-error-for="details"></span>
-            </div>
-
-            <button type="submit" class="btn btn--primary btn--block" data-i18n="form.submit">
-              ارسال درخواست پروژه
-            </button>
-
-            <p class="form-success" hidden data-i18n="form.success">
-              ✅ درخواست شما ارسال شد.
-            </p>
-          </form>
-
-          <aside class="contact-info">
-            <h3 class="contact-info__title" data-i18n="contact.direct">راه‌های ارتباط مستقیم</h3>
-            <ul class="contact-info__list">
-              <li>
-                <span class="contact-info__label">Instagram</span>
-                <a href="https://instagram.com/novira._studio" target="_blank" rel="noopener">novira._studio</a>
-              </li>
-              <li>
-                <span class="contact-info__label">Telegram</span>
-                <a href="https://t.me/Asaldarzi1" target="_blank" rel="noopener">@Asaldarzi1</a>
-              </li>
-              <li>
-                <span class="contact-info__label">Email</span>
-                <a href="mailto:novira327@gmail.com" dir="ltr">novira327@gmail.com</a>
-              </li>
-              <li>
-                <span class="contact-info__label">WhatsApp</span>
-                <a href="https://wa.me/989011513835" target="_blank" rel="noopener" dir="ltr">09011513835</a>
-              </li>
-              <li>
-                <span class="contact-info__label" data-i18n="contact.phone">تلفن</span>
-                <a href="tel:+989011513835" dir="ltr">09011513835</a>
-              </li>
-              <li>
-                <span class="contact-info__label" data-i18n="contact.location">موقعیت</span>
-                <span data-i18n="contact.locationValue">قائم‌شهر، مازندران، ایران</span>
-              </li>
-            </ul>
-          </aside>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <div class="container footer__inner">
-
-      <div class="footer__brand">
-        <span class="footer__logo-circle">
-          <img src="assets/images/novira-logo.png" alt="NOVIRA" width="50" height="50" loading="lazy">
-        </span>
-        <p data-i18n="footer.tagline">طراحی وب و تجربه‌های دیجیتال</p>
-      </div>
-
-      <nav class="footer__nav">
-        <ul>
-          <li><a href="#work" data-i18n="nav.work">نمونه‌کارها</a></li>
-          <li><a href="#services" data-i18n="nav.services">خدمات</a></li>
-          <li><a href="#about" data-i18n="nav.about">درباره من</a></li>
-          <li><a href="#academy" data-i18n="nav.academy">آکادمی</a></li>
-        </ul>
-      </nav>
-
-      <div class="footer__social">
-        <a href="https://instagram.com/novira._studio" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://t.me/Asaldarzi1" target="_blank" rel="noopener">Telegram</a>
-        <a href="mailto:novira327@gmail.com">Email</a>
-      </div>
-
-      <div class="footer__lang">
-        <button class="lang-switch__btn is-active" data-lang="fa">FA</button>
-        <span aria-hidden="true">/</span>
-        <button class="lang-switch__btn" data-lang="en">EN</button>
-      </div>
-
-      <p class="footer__copy" data-i18n="footer.copy">© ۲۰۲۵ NOVIRA — تمام حقوق محفوظ است.</p>
-
     </div>
-  </footer>
-
-  <!-- ============ MODAL TAJ ============ -->
-  <div class="modal" id="modal-taj" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="modal__backdrop" data-close-modal></div>
-    <div class="modal__panel">
-      <button class="modal__close" data-close-modal aria-label="بستن">✕</button>
-
-      <div class="modal__content">
-        <p class="modal__eyebrow" data-i18n="taj.eyebrow">Case Study</p>
-        <h2 class="modal__title">TAJ</h2>
-        <p class="modal__subtitle" data-i18n="taj.subtitle">وب‌سایت املاک و مستغلات</p>
-
-        <h3 data-i18n="taj.overview.title">معرفی پروژه</h3>
-        <p data-i18n="taj.overview.text">
-          تاج یک وب‌سایت املاک مدرن است که برای نمایش حرفه‌ای پروژه‌های ساختمانی طراحی شد.
-        </p>
-
-        <h3 data-i18n="taj.role.title">نقش من</h3>
-        <ul>
-          <li data-i18n="taj.role.1">طراحی رابط کاربری (UI)</li>
-          <li data-i18n="taj.role.2">توسعه فرانت‌اند</li>
-          <li data-i18n="taj.role.3">پیاده‌سازی ریسپانسیو</li>
-          <li data-i18n="taj.role.4">استقرار و انتشار</li>
-        </ul>
-
-        <h3 data-i18n="taj.tech.title">تکنولوژی‌ها</h3>
-        <p>HTML · CSS · JavaScript</p>
-
-        <h3 data-i18n="taj.gallery.title">تصاویر پروژه</h3>
-        <div class="modal__gallery">
-          <img src="assets/images/taj-01.jpg" alt="تاج — دسکتاپ ۱" loading="lazy">
-          <img src="assets/images/taj-02.jpg" alt="تاج — دسکتاپ ۲" loading="lazy">
-          <img src="assets/images/taj-03.jpg" alt="تاج — موبایل" loading="lazy">
-        </div>
-
-        <a href="#" class="btn btn--primary" target="_blank" rel="noopener" data-i18n="taj.live">
-          مشاهده وب‌سایت زنده
-        </a>
-      </div>
+</section>
+        </main>
     </div>
-  </div>
-
-  <!-- ============ MODAL COURSE ============ -->
-  <div class="modal" id="modal-course" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="modal__backdrop" data-close-modal></div>
-    <div class="modal__panel">
-      <button class="modal__close" data-close-modal aria-label="بستن">✕</button>
-      <div class="modal__content" id="courseModalContent"></div>
-    </div>
-  </div>
-
-  <!-- ============ SCRIPTS ============ -->
-  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-
-  <script src="assets/js/config.js" defer></script>
-  <script src="assets/js/i18n.js" defer></script>
-  <script src="assets/js/navigation.js" defer></script>
-  <script src="assets/js/cursor.js" defer></script>
-  <script src="assets/js/form.js" defer></script>
-  <script src="assets/js/academy.js" defer></script>
-  <script src="assets/js/portfolio.js" defer></script>
-  <script src="assets/js/three-scene.js" defer></script>
- <script src="assets/js/gsap-animations.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/twemoji.min.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
