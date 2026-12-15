@@ -3,35 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOVIRA Planner - Premium Free Edition</title>
+    <title>NOVIRA Planner | پلنر دیجیتال</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://cdn.fontcdn.ir/Font/Persian/Vazir/Vazir.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/twemoji.min.css">
 </head>
 <body>
-    <div class="app-container">
-        
-        <!-- منوی کناری -->
-        <aside class="sidebar">
-            <div class="brand">
-                <h1>NOVIRA</h1>
-                <span>Plan Your Life.</span>
+    <!-- خوش‌آمدگویی -->
+    <div id="welcome-screen" class="welcome-screen">
+        <div class="welcome-card">
+            <div class="welcome-logo">NOVIRA</div>
+            <h1>پلنر دیجیتال</h1>
+            <p>برنامه‌ریزی روزانه، هفتگی و ماهانه</p>
+            <div class="welcome-features">
+                <span>📅 برنامه ۲۴ ساعته</span>
+                <span>🔥 ردیاب عادت</span>
+                <span>⏱️ تایمر تمرکز</span>
+                <span>🎯 اهداف</span>
+                <span>💰 مالی</span>
+                <span>📝 یادداشت</span>
             </div>
-            
-            <button id="new-week-btn" class="new-week-btn">✨ استارت هفته جدید</button>
+            <button id="enter-btn" class="enter-btn">ورود به پلنر</button>
+            <p class="welcome-footer">Designed by Asal</p>
+        </div>
+    </div>
 
-            <nav class="nav-menu">
-                <button class="nav-btn active" data-target="dashboard">📊 داشبورد</button>
-                <button class="nav-btn" data-target="daily">📅 برنامه هفتگی</button>
-                <button class="nav-btn" data-target="goals">🎯 اهداف</button>
-                <button class="nav-btn" data-target="habits">🔥 عادت‌ها</button>
-                <button class="nav-btn" data-target="finance">💰 مالی</button>
-                <button class="nav-btn" data-target="study">📚 مطالعه</button>
-                <button class="nav-btn" data-target="health">🏃 سلامتی</button>
-                <button class="nav-btn" data-target="notes">📝 یادداشت</button>
-                <button class="nav-btn" data-target="projects">💼 پروژه‌ها</button>
-                <button class="nav-btn" data-target="wishlist">🌟 آرزوها</button>
-                <button class="nav-btn" data-target="reports">📈 گزارش هفتگی</button>
+    <!-- اپ -->
+    <div id="app" class="app hidden" data-theme="week1">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>NOVIRA</h2>
+                <span>Plan Your Life</span>
+            </div>
+
+            <!-- انتخاب ماه -->
+            <div class="month-section">
+                <h3>ماه</h3>
+                <div class="month-nav">
+                    <button id="prev-month-btn" class="month-nav-btn">‹</button>
+                    <span id="current-month-label">ماه ۱</span>
+                    <button id="next-month-btn" class="month-nav-btn">›</button>
+                </div>
+                <button id="new-month-btn" class="new-month-btn">✨ ماه جدید</button>
+            </div>
+
+            <!-- انتخاب هفته -->
+            <div class="week-section">
+                <h3>هفته</h3>
+                <div class="week-list">
+                    <button class="week-btn active" data-week="1">هفته اول</button>
+                    <button class="week-btn" data-week="2">هفته دوم</button>
+                    <button class="week-btn" data-week="3">هفته سوم</button>
+                    <button class="week-btn" data-week="4">هفته چهارم</button>
+                </div>
+            </div>
+
+            <hr class="sidebar-divider">
+
+            <nav class="menu">
+                <h3>بخش‌ها</h3>
+                <button class="menu-btn active" data-section="planner">📅 برنامه هفتگی</button>
+                <button class="menu-btn" data-section="habits">🔥 ردیاب عادت</button>
+                <button class="menu-btn" data-section="timer">⏱️ تایمر تمرکز</button>
+                <button class="menu-btn" data-section="goals">🎯 اهداف</button>
+                <button class="menu-btn" data-section="finance">💰 مالی</button>
+                <button class="menu-btn" data-section="notes">📝 یادداشت</button>
             </nav>
 
             <div class="sidebar-footer">
@@ -40,360 +76,149 @@
             </div>
         </aside>
 
-        <!-- محتوای اصلی -->
-        <main class="main-content">
-            
-            <!-- 1. داشبورد -->
-            <section id="dashboard" class="page active">
-                <header class="page-header">
-                    <h2>داشبورد</h2>
-                    <p id="live-date"></p>
-                </header>
-                
-                <div class="dashboard-grid">
-                    <div class="card widget-profile">
-                        <div class="profile-info">
-                            <div class="avatar">👤</div>
-                            <div>
-                                <h3>خوش آمدی عسل!</h3>
-                                <p>امروز یک روز عالی برای شروع است.</p>
-                            </div>
-                        </div>
-                        <div class="weather-info" style="margin-top:15px; font-size:0.9rem; color:var(--text-muted);">
-                            <span>☀️ ۲۴°C</span> | <span>تهران</span>
-                        </div>
-                    </div>
-
-                    <div class="card widget-quote">
-                        <h3>✨ نقل قول روز</h3>
-                        <p class="quote">"آروم و پیوسته، بهتر از سریع و گسسته است."</p>
-                        <div class="quote-decoration">🌿</div>
-                    </div>
-
-                    <div class="card widget-goal">
-                        <h3>🎯 هدف اصلی هفته</h3>
-                        <input type="text" class="goal-input" placeholder="مهم‌ترین کار این هفته...">
-                        <div class="progress-container">
-                            <div class="progress-bar" id="dash-progress"></div>
-                        </div>
-                        <span class="progress-text" id="dash-progress-text">0% انجام شده</span>
-                    </div>
-
-                    <div class="card widget-tasks">
-                        <h3>✅ تسک‌های هفته</h3>
-                        <div class="add-task">
-                            <input type="text" id="dash-task-input" placeholder="تسک جدید...">
-                            <button id="dash-add-task-btn" class="add-btn">+</button>
-                        </div>
-                        <ul id="dash-task-list"></ul>
-                    </div>
-
-                    <div class="card widget-water">
-                        <h3>💧 آب خوردن</h3>
-                        <p>تا الان <span id="water-count">0</span> لیوان خوردی!</p>
-                        <div class="water-cups" id="water-cups"></div>
-                    </div>
-
-                    <div class="card widget-sticker">
-                        <span class="sticker-emoji">🌱</span>
-                        <p>هر روز یه قدم کوچیک، یه تغییر بزرگه!</p>
-                    </div>
-                    
-                    <div class="card widget-pomodoro">
-                        <h3>⏱️ تایمر تمرکز</h3>
-                        <div class="pomodoro-display" id="pomodoro-time">25:00</div>
-                        <div class="pomodoro-controls">
-                            <button id="pomodoro-start" class="btn-small">شروع</button>
-                            <button id="pomodoro-reset" class="btn-small outline">ریست</button>
-                        </div>
-                    </div>
-
-                    <div class="card widget-morning">
-                        <h3>🌅 روتین صبحگاهی</h3>
-                        <ul class="routine-list">
-                            <li><input type="checkbox" class="routine-check" data-id="m1"> کشش و نرمش صبحگاهی</li>
-                            <li><input type="checkbox" class="routine-check" data-id="m2"> خوردن یک لیوان آب</li>
-                            <li><input type="checkbox" class="routine-check" data-id="m3"> ۱۰ دقیقه مدیتیشن</li>
-                        </ul>
-                    </div>
-
-                    <div class="card widget-evening">
-                        <h3>🌙 روتین شبانه</h3>
-                        <ul class="routine-list">
-                            <li><input type="checkbox" class="routine-check" data-id="e1"> مرور کارهای امروز</li>
-                            <li><input type="checkbox" class="routine-check" data-id="e2"> برنامه‌ریزی برای فردا</li>
-                            <li><input type="checkbox" class="routine-check" data-id="e3"> مطالعه قبل از خواب</li>
-                        </ul>
-                    </div>
-
-                    <!-- ویجت جدید: نکته سلامت -->
-                    <div class="card widget-health-tip" style="background: linear-gradient(135deg, #e0f2fe, #bae6fd);">
-                        <h3>🩺 نکته سلامتی</h3>
-                        <p>روزی ۸ لیوان آب بخور تا پوستت شاداب بمونه!</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 2. برنامه هفتگی -->
-            <section id="daily" class="page">
-                <header class="page-header">
+        <main class="main">
+            <!-- برنامه هفتگی -->
+            <section id="planner" class="section active">
+                <header class="section-header">
                     <h2>برنامه هفتگی</h2>
+                    <p>ساعت‌های روزت رو از ۵ صبح تا ۵ صبح فردا برنامه‌ریزی کن</p>
                 </header>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>⭐ اولویت‌های هفته</h3>
-                        <input type="text" class="priority-input" placeholder="۱. ...">
-                        <input type="text" class="priority-input" placeholder="۲. ...">
-                        <input type="text" class="priority-input" placeholder="۳. ...">
-                        <div class="card-decoration">🌸</div>
-                    </div>
-                    <div class="card">
-                        <h3>⏰ تایم‌بلاکینگ (برنامه هفتگی)</h3>
-                        <div id="timeline"></div>
-                    </div>
+
+                <div class="day-tabs">
+                    <button class="day-btn active" data-day="0">شنبه</button>
+                    <button class="day-btn" data-day="1">یکشنبه</button>
+                    <button class="day-btn" data-day="2">دوشنبه</button>
+                    <button class="day-btn" data-day="3">سه‌شنبه</button>
+                    <button class="day-btn" data-day="4">چهارشنبه</button>
+                    <button class="day-btn" data-day="5">پنجشنبه</button>
+                    <button class="day-btn" data-day="6">جمعه</button>
                 </div>
-                <!-- جدول هفتگی -->
-                <div class="card" style="margin-top: 20px;">
-                    <h3>🗓️ برنامه‌ریزی روزهای هفته</h3>
-                    <div class="weekly-grid">
-                        <div class="day-col"><h4>شنبه</h4><input type="text" placeholder="..."><input type="text" placeholder="..."></div>
-                        <div class="day-col"><h4>یکشنبه</h4><input type="text" placeholder="..."><input type="text" placeholder="..."></div>
-                        <div class="day-col"><h4>دوشنبه</h4><input type="text" placeholder="..."><input type="text" placeholder="..."></div>
-                        <div class="day-col"><h4>سه‌شنبه</h4><input type="text" placeholder="..."><input type="text" placeholder="..."></div>
-                        <div class="day-col"><h4>چهارشنبه</h4><input type="text" placeholder="..."><input type="text" placeholder="..."></div>
-                        <div class="day-col"><h4>پنجشنبه</h4><input type="text" placeholder="..."><input type="text" placeholder="..."></div>
-                        <div class="day-col"><h4>جمعه</h4><input type="text" placeholder="..."><input type="text" placeholder="..."></div>
+
+                <div class="planner-grid">
+                    <div class="day-grid-wrapper">
+                        <h3>⏰ برنامه ۲۴ ساعته (۵ صبح تا ۵ صبح)</h3>
+                        <div class="day-grid" id="day-grid"></div>
+                    </div>
+                    <div class="day-note-wrapper">
+                        <h3>📝 برنامه کل روز</h3>
+                        <textarea id="day-note" placeholder="برنامه کلی این روز..."></textarea>
                     </div>
                 </div>
             </section>
 
-            <!-- 3. اهداف -->
-            <section id="goals" class="page">
-                <header class="page-header">
-                    <h2>اهداف من</h2>
-                </header>
-                <div class="dashboard-grid">
-                    <div class="card">
-                        <h3>اهداف کوتاه‌مدت</h3>
-                        <div class="add-task">
-                            <input type="text" id="short-goal-input" placeholder="هدف جدید...">
-                            <button id="add-short-goal-btn" class="add-btn">+</button>
-                        </div>
-                        <ul id="short-goal-list"></ul>
-                    </div>
-                    <div class="card">
-                        <h3>اهداف بلندمدت</h3>
-                        <div class="add-task">
-                            <input type="text" id="long-goal-input" placeholder="هدف جدید...">
-                            <button id="add-long-goal-btn" class="add-btn">+</button>
-                        </div>
-                        <ul id="long-goal-list"></ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 4. عادت‌ها -->
-            <section id="habits" class="page">
-                <header class="page-header">
+            <!-- عادت‌ها -->
+            <section id="habits" class="section">
+                <header class="section-header">
                     <h2>ردیاب عادت</h2>
-                    <p>پیشرفت هفتگی خودت رو ببین</p>
+                    <p>عادت‌های هفتگی خودت رو پیگیری کن</p>
                 </header>
-                <div class="card">
-                    <div class="add-task">
-                        <input type="text" id="habit-input" placeholder="عادت جدید...">
-                        <button id="add-habit-btn" class="add-btn">+</button>
+                <div class="habit-input-row">
+                    <input type="text" id="habit-input" placeholder="عادت جدید...">
+                    <button id="add-habit-btn">+</button>
+                </div>
+                <div class="habit-stats" id="habit-stats"></div>
+                <div class="habit-table-wrap">
+                    <table class="habit-table">
+                        <thead>
+                            <tr>
+                                <th>عادت</th>
+                                <th>شنبه</th><th>یکشنبه</th><th>دوشنبه</th>
+                                <th>سه‌شنبه</th><th>چهارشنبه</th><th>پنجشنبه</th><th>جمعه</th>
+                                <th>حذف</th>
+                            </tr>
+                        </thead>
+                        <tbody id="habit-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- تایمر -->
+            <section id="timer" class="section">
+                <header class="section-header">
+                    <h2>تایمر تمرکز</h2>
+                    <p>۲۵ دقیقه تمرکز، ۵ دقیقه استراحت</p>
+                </header>
+                <div class="timer-section">
+                    <div class="timer-box">
+                        <div id="timer-display" class="timer-display">25:00</div>
+                        <div class="timer-buttons">
+                            <button id="timer-start">شروع</button>
+                            <button id="timer-reset">ریست</button>
+                        </div>
                     </div>
-                    <div class="habit-table-container">
-                        <table class="habit-table">
-                            <thead>
-                                <tr>
-                                    <th>عادت</th>
-                                    <th>شنبه</th>
-                                    <th>یکشنبه</th>
-                                    <th>دوشنبه</th>
-                                    <th>سه‌شنبه</th>
-                                    <th>چهارشنبه</th>
-                                    <th>پنجشنبه</th>
-                                    <th>جمعه</th>
-                                    <th>حذف</th>
-                                </tr>
-                            </thead>
-                            <tbody id="habit-tbody"></tbody>
-                        </table>
+                    <div class="timer-quotes">
+                        <h3>✨ جملات انگیزشی</h3>
+                        <ul>
+                            <li>تمرکز یعنی قدرت. هر ۲۵ دقیقه یک قدم به هدفت نزدیک‌تری.</li>
+                            <li>وقتی شروع می‌کنی، سخت‌ترین بخش رو پشت سر گذاشتی.</li>
+                            <li>ذهن آروم، بهترین ایده‌ها رو می‌سازه.</li>
+                            <li>هر ثانیه تمرکز، سرمایه‌گذاری روی آینده‌ته.</li>
+                        </ul>
                     </div>
                 </div>
             </section>
 
-            <!-- 5. مالی -->
-            <section id="finance" class="page">
-                <header class="page-header">
-                    <h2>💰 مدیریت مالی</h2>
+            <!-- اهداف -->
+            <section id="goals" class="section">
+                <header class="section-header">
+                    <h2>اهداف</h2>
+                    <p>اهداف خودت رو بنویس و پیگیری کن</p>
                 </header>
-                <div class="dashboard-grid">
-                    <div class="card" style="grid-column: span 2;">
-                        <h3>بودجه هفتگی</h3>
-                        <div class="add-task">
-                            <input type="number" id="budget-input" placeholder="بودجه هفتگی (تومان)...">
-                            <button id="set-budget-btn" class="add-btn">ثبت</button>
-                        </div>
-                        <div class="progress-container" style="margin-top: 15px;">
-                            <div class="progress-bar" id="budget-progress"></div>
-                        </div>
-                        <span id="budget-text" class="progress-text">0% از بودجه مصرف شده</span>
-                    </div>
-                    <div class="card" style="grid-column: span 2;">
-                        <h3>ثبت تراکنش</h3>
-                        <div class="finance-summary">
-                            <div class="summary-item income">درآمد: <span id="total-income">0</span></div>
-                            <div class="summary-item expense">هزینه: <span id="total-expense">0</span></div>
-                        </div>
-                        <div class="add-task">
-                            <input type="text" id="finance-desc" placeholder="توضیحات...">
-                            <input type="number" id="finance-amount" placeholder="مبلغ...">
-                            <select id="finance-type">
-                                <option value="income">درآمد</option>
-                                <option value="expense">هزینه</option>
-                            </select>
-                            <button id="add-finance-btn" class="add-btn">+</button>
-                        </div>
-                        <ul id="finance-list"></ul>
-                    </div>
+                <div class="goal-input-row">
+                    <input type="text" id="goal-input" placeholder="هدف جدید...">
+                    <select id="goal-priority">
+                        <option value="high">اولویت بالا</option>
+                        <option value="medium">اولویت متوسط</option>
+                        <option value="low">اولویت پایین</option>
+                    </select>
+                    <button id="add-goal-btn">+</button>
                 </div>
+                <div class="goal-stats" id="goal-stats"></div>
+                <ul id="goal-list"></ul>
             </section>
 
-            <!-- 6. مطالعه -->
-            <section id="study" class="page">
-                <header class="page-header">
-                    <h2>📚 مرکز مطالعه</h2>
+            <!-- مالی -->
+            <section id="finance" class="section">
+                <header class="section-header">
+                    <h2>مدیریت مالی</h2>
+                    <p>درآمد و هزینه‌های خودت رو ثبت کن</p>
                 </header>
-                <div class="dashboard-grid">
-                    <div class="card">
-                        <h3>⏱️ تایمر مطالعه</h3>
-                        <div class="pomodoro-display" id="study-timer-display">00:00</div>
-                        <div class="pomodoro-controls">
-                            <button id="study-timer-start" class="btn-small">شروع</button>
-                            <button id="study-timer-reset" class="btn-small outline">ریست</button>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <h3>📖 کتاب‌های در حال خواندن</h3>
-                        <div class="add-task">
-                            <input type="text" id="book-input" placeholder="نام کتاب...">
-                            <button id="add-book-btn" class="add-btn">+</button>
-                        </div>
-                        <ul id="book-list"></ul>
-                    </div>
-                    <div class="card" style="grid-column: span 2;">
-                        <h3>📝 یادداشت‌های درسی</h3>
-                        <textarea class="notes-area" placeholder="نکات مهم درسی..."></textarea>
-                    </div>
+                <div class="finance-summary" id="finance-summary"></div>
+                <div class="finance-input-row">
+                    <input type="text" id="finance-desc" placeholder="توضیح...">
+                    <input type="number" id="finance-amount" placeholder="مبلغ...">
+                    <select id="finance-type">
+                        <option value="income">درآمد</option>
+                        <option value="expense">هزینه</option>
+                    </select>
+                    <select id="finance-category">
+                        <option value="general">عمومی</option>
+                        <option value="food">خوراک</option>
+                        <option value="transport">حمل و نقل</option>
+                        <option value="bills">قبوض</option>
+                        <option value="shopping">خرید</option>
+                        <option value="other">سایر</option>
+                    </select>
+                    <button id="add-finance-btn">+</button>
                 </div>
+                <ul id="finance-list"></ul>
             </section>
 
-            <!-- 7. سلامتی -->
-            <section id="health" class="page">
-                <header class="page-header">
-                    <h2>🏃 سلامتی و تناسب اندام</h2>
+            <!-- یادداشت -->
+            <section id="notes" class="section">
+                <header class="section-header">
+                    <h2>یادداشت‌ها</h2>
+                    <p>هر چیزی که توی ذهنته اینجا بنویس</p>
                 </header>
-                <div class="dashboard-grid">
-                    <div class="card" style="background: linear-gradient(135deg, #e0f2fe, #bae6fd);">
-                        <h3>💧 آب مصرفی</h3>
-                        <p>تا الان <span id="health-water-count">0</span> لیوان خوردی!</p>
-                        <div class="water-cups" id="health-water-cups"></div>
-                    </div>
-                    <div class="card" style="background: linear-gradient(135deg, #fdf4ff, #fae8ff);">
-                        <h3>😴 خواب دیشب</h3>
-                        <input type="time" class="mini-input" style="font-size:1.5rem; width:100%; text-align:center; margin-top:10px;">
-                    </div>
-                    <div class="card" style="background: linear-gradient(135deg, #fff7ed, #ffedd5);">
-                        <h3>🏋️ ثبت تمرین</h3>
-                        <input type="text" placeholder="نوع تمرین...">
-                        <div class="add-task">
-                            <input type="number" placeholder="مدت (دقیقه)">
-                            <button class="add-btn" id="add-workout-btn">+</button>
-                        </div>
-                        <ul id="workout-list"></ul>
-                    </div>
+                <div class="note-input-row">
+                    <input type="text" id="note-title-input" placeholder="عنوان یادداشت...">
+                    <button id="add-note-btn">+</button>
                 </div>
+                <div id="note-cards" class="note-cards"></div>
             </section>
-
-            <!-- 8. یادداشت‌ها -->
-            <section id="notes" class="page">
-                <header class="page-header">
-                    <h2>📝 یادداشت‌ها</h2>
-                </header>
-                <div class="grid-2">
-                    <div class="card" style="background: linear-gradient(135deg, #fff1f2, #ffe4e6);">
-                        <h3>📌 یادداشت سریع</h3>
-                        <textarea class="notes-area" placeholder="اینجا بنویس..." style="min-height: 200px; background: transparent; border: 1px dashed #fecdd3;"></textarea>
-                    </div>
-                    <div class="card" style="background: linear-gradient(135deg, #f0fdf4, #dcfce7);">
-                        <h3>💡 ایده‌های ناب</h3>
-                        <div class="add-task">
-                            <input type="text" id="idea-input" placeholder="یه ایده جدید...">
-                            <button id="add-idea-btn" class="add-btn">+</button>
-                        </div>
-                        <ul id="idea-list"></ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 9. پروژه‌ها (جدید) -->
-            <section id="projects" class="page">
-                <header class="page-header">
-                    <h2>💼 مرکز پروژه‌ها</h2>
-                </header>
-                <div class="card">
-                    <h3>پروژه‌های در جریان</h3>
-                    <div class="add-task">
-                        <input type="text" id="project-input" placeholder="نام پروژه...">
-                        <button id="add-project-btn" class="add-btn">+</button>
-                    </div>
-                    <div class="projects-grid" id="project-list"></div>
-                </div>
-            </section>
-
-            <!-- 10. آرزوها (جدید) -->
-            <section id="wishlist" class="page">
-                <header class="page-header">
-                    <h2>🌟 لیست آرزوها</h2>
-                </header>
-                <div class="card">
-                    <h3>چیزهایی که می‌خوای بهشون برسی</h3>
-                    <div class="add-task">
-                        <input type="text" id="wish-input" placeholder="آرزوی جدید...">
-                        <button id="add-wish-btn" class="add-btn">+</button>
-                    </div>
-                    <ul id="wish-list"></ul>
-                </div>
-            </section>
-
-            <!-- 11. گزارش هفتگی (جدید) -->
-            <section id="reports" class="page">
-    <header class="page-header">
-        <h2>📈 گزارش هفتگی (آمار واقعی)</h2>
-        <p>این آمار از روی فعالیت‌های خودت توی این هفته محاسبه شده</p>
-    </header>
-    <div class="dashboard-grid">
-        <div class="card">
-            <h3>📊 پیشرفت تسک‌های هفته</h3>
-            <div class="chart-container" style="height: 100px;">
-                <div class="chart-bar" id="report-task-bar" style="height: 0%; width: 100%;"><span id="report-task-text">0%</span></div>
-            </div>
-        </div>
-        <div class="card">
-            <h3>🔥 درصد پایبندی به عادت‌ها</h3>
-            <p style="font-size: 2rem; font-weight: bold; color: var(--primary-dark);" id="report-habit-text">0%</p>
-        </div>
-        <div class="card">
-            <h3>💰 وضعیت مالی</h3>
-            <p>درآمد: <strong id="report-income">0</strong></p>
-            <p>هزینه: <strong id="report-expense">0</strong></p>
-        </div>
-    </div>
-</section>
         </main>
     </div>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/twemoji.min.js"></script>
     <script src="script.js"></script>
 </body>
